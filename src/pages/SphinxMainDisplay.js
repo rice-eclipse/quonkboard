@@ -43,10 +43,10 @@ const MainDisplay = (props) => {
         const processData = (data) => {
             dataManager.addData(data);
 
-            if (data.load_cell && lc_plot.current) {
+            if (data.thrust_lc && lc_plot.current) {
                 lc_plot.current.update(dataManager);
             }
-            if ((data.feed_line_pt || data.cc_pt || data.injector_pt || data.ox_tank_pt) && pt_plot.current) {
+            if ((data.feed_line_pt || data.cc_pt || data.ox_tank_pt) && pt_plot.current) {
                 pt_plot.current.update(dataManager);
             }
             if (readoutTable?.current) {
@@ -106,23 +106,21 @@ const MainDisplay = (props) => {
                         <AuthBox setAuth={setAuth} ref={auth_box}/>
                         <br />
                         <DataDisplayOptions dataManager={dataManager}/>
+                        <Typography sx={{textAlign: "center", mt: 2, mb: 1}} variant="h6">Telemetry Logs</Typography>
+                        <Telemetry sx={{border: 1}} ref={telemetry} dataManager={dataManager}/>
                     </Stack>
                 </Grid>
                 <Grid item xs={10}>
                     <Grid container spacing={0}>
                         <Grid item xs={6} sx={{textAlign: "center"}}>
-                            <DataPlot ref={pt_plot} dataManager={dataManager} keys={["feed_line_pt", "cc_pt", "injector_pt", "ox_tank_pt"]}/>
+                            <DataPlot ref={pt_plot} dataManager={dataManager} keys={["feed_line_pt", "cc_pt", "ox_tank_pt"]}/>
                         </Grid>
                         <Grid item xs={6} sx={{textAlign: "center"}}>
-                            <DataPlot ref={lc_plot} dataManager={dataManager} keys={["load_cell"]}/>
+                            <DataPlot ref={lc_plot} dataManager={dataManager} keys={["thrust_lc"]}/>
                         </Grid>
-                        <Grid item xs={8} sx={{alignContent: "center", height: 350, mt:5}}>
-                            <DiagramControls authenticated={authStatus} sx={{position: "relative"}} ref={diagram} interface={iface} dataManager={dataManager}/>
-                        </Grid>
-                        <Grid item xs={4} sx={{alignContent: "center", mt: -4}}>
-                            <Typography sx={{textAlign: "center", mb: 1}} variant="h4">Telemetry Logs</Typography>
-                            <Telemetry sx={{border: 1}} ref={telemetry} dataManager={dataManager}/>
-                        </Grid>
+                        <Grid item xs={12} sx={{mt: 2}}>
+                            <DiagramControls authenticated={authStatus} ref={diagram} interface={iface} dataManager={dataManager}/>
+                        </Grid>
                     </Grid>
                 </Grid>
             </Grid>

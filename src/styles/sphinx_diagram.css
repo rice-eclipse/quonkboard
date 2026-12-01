@@ -3,6 +3,7 @@
     top: 320px;
     left: 453px;
     color: white; /* Text color */
+    transform: scale(0.8);
 }
 
 .sphinx #ox_tank_pt {
@@ -10,22 +11,24 @@
     top: 342px;
     left: 956px;
     color: white; /* Text color */
+    transform: scale(0.8);
 }
 .sphinx #cc_pt {
     position: absolute; /* Position the overlay absolutely */
     top: 342px;
     left: 846px;
     color: white; /* Text color */
+    transform: scale(0.8);
 }
 /* ox tank load cell: left of the N2O tank */
 .sphinx #ox_tank_lc {
     position: absolute;
     top: 352px;
-    left: 360px;
+    left: 340px;
     color: white;
     transform: scale(0.8);
 }
-.sphinx #load_cell {
+.sphinx #thrust_lc {
     position: absolute;
     top: 430px;
     left: 890px;
@@ -66,6 +69,6 @@
 
 .sphinx #heating {
     position: absolute;
-    top: 330px;
-    left: 120px;
+    top: 460px;
+    left: 420px;
 }

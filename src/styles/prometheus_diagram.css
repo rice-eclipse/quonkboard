@@ -3,6 +3,7 @@
     top: 265px;
     left: 150px;
     color: white; /* Text color */
+    transform: scale(0.8);
 }
 
 .prometheus #ox_feed_line_pt {
@@ -10,29 +11,30 @@
     top: 185px;
     left: 496px;
     color: white; /* Text color */
+    transform: scale(0.8);
 }
 .prometheus #fuel_injector_pt {
     position: absolute; /* Position the overlay absolutely */
-    top: 237px;
+    top: 258px;
     left: 900px;
     color: white; /* Text color */
-    transform: scale(0.6);
+    transform: scale(0.8);
 }
 .prometheus #ox_injector_pt {
     position: absolute; /* Position the overlay absolutely */
-    top: 235px;
-    left: 837px;
+    top: 258px;
+    left: 830px;
     color: white; /* Text color */
-    transform: scale(0.6);
+    transform: scale(0.8);
 }
 .prometheus #cc_pt {
     position: absolute; /* Position the overlay absolutely */
-    top: 157px;
+    top: 148px;
     left: 915px;
     color: white; /* Text color */
-    transform: scale(0.6);
+    transform: scale(0.8);
 }
-.prometheus #load_cell {
+.prometheus #thrust_lc {
     position: absolute;
     top: 190px;
     left: 970px;
@@ -76,7 +78,7 @@
 .prometheus #fuel_remote_purge {
     position: absolute;
     top: 230px;
-    left: 663px;
+    left: 655px;
     transform: rotate(90deg) scale(0.6);
 }
 
@@ -88,12 +90,20 @@
 .prometheus #ox_remote_purge {
     position: absolute;
     top: 170px;
-    left: 673px;
+    left: 670px;
     transform: rotate(90deg) scale(0.6);
 }
 
 .prometheus #fuel_fill{
     position: absolute;
-    top: 245px;
+    top: 298px;
     left: 605px;
+}
+
+.prometheus #pt6_pt {
+    position: absolute;
+    top: 360px;
+    left: 150px;
+    color: white;
+    transform: scale(0.8);
 }

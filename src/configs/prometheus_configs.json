@@ -13,7 +13,7 @@
     "lcs": {
       "0": "ox_tank_lc",
       "1": "fuel_tank_lc",
-      "2": "load_cell"
+      "2": "thrust_lc"
     },
     "rtds": {
       "1": "tc1",
@@ -31,6 +31,7 @@
     }
   },
   "inverted_drivers": ["fuel_remote_purge", "ox_remote_purge"],
+  "label_below_drivers": ["fuel_fill"],
   "max_data_points": 500,
   "pt_disconnected_below": -150
 }

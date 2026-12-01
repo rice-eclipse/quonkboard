@@ -19,7 +19,7 @@ class GaugeReading extends React.Component {
             valueMin: 0,
             valueMax: 10,
             title: props.title,
-            text_pos: (props.title === "load_cell") ? -1 : -1,//Remove this. I
+            text_pos: -1,
             minMaxDisplay: "none",
             disconnected: false
         }

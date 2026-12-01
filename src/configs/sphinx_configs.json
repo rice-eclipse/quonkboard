@@ -10,18 +10,16 @@
     },
     "lcs": {
       "0": "ox_tank_lc",
-      "1": "lc3",
-      "2": "lc4",
-      "3": "load_cell"
+      "3": "thrust_lc"
     },
     "drivers": {
-      "0": "ox_fill",
+      "0": "fuel_run",
       "1": "ground_vent",
       "3": "nitrous_run",
       "5": "remote_purge",
       "6": "ignition",
       "7": "heating",
-      "8": "fuel_run"
+      "8": "ox_fill"
     }
   },
   "inverted_drivers": ["remote_purge"],

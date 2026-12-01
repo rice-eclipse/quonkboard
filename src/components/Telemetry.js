@@ -46,7 +46,7 @@ class Telemetry extends React.Component {
     render() {
         return (
             <div>
-                <Box ref={this.scrollRef} component="div" sx={{ height: 250, overflow: "auto", border: 1}}>
+                <Box ref={this.scrollRef} component="div" sx={{ height: 250, overflow: "auto", border: 1, textAlign: "left"}}>
                     {
                         this.state.logs.map((log) => {
                             return this.logDisplay(log);

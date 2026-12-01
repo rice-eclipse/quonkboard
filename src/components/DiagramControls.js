@@ -13,9 +13,15 @@ import "../styles/proxima_diagram.css";
 import "../styles/sphinx_diagram.css";
 import "../styles/prometheus_diagram.css";
 
+// The diagram and every overlay are laid out on this fixed canvas, in pixels.
+const DIAGRAM_WIDTH = 1000;
+const DIAGRAM_HEIGHT = 550;
+
 class DiagramControls extends React.Component {
     constructor(props){
         super(props);
+        this.state = { scale: 1 };
+        this.outerRef = React.createRef();
         this.props = props;
         this.interface = props.interface.current;
         this.css_config = "";
@@ -32,6 +38,36 @@ class DiagramControls extends React.Component {
             acc[key] = React.createRef();
             return acc;
         }, {});
+    }
+
+    componentDidMount() {
+        if (typeof ResizeObserver !== "undefined") {
+            this.resizeObserver = new ResizeObserver(this.fitToSpace);
+            this.resizeObserver.observe(this.outerRef.current);
+        }
+        window.addEventListener("resize", this.fitToSpace);
+        this.fitToSpace();
+    }
+
+    componentWillUnmount() {
+        this.resizeObserver?.disconnect();
+        window.removeEventListener("resize", this.fitToSpace);
+    }
+
+    // Scale the whole canvas (image and overlays together) to fill the column's width,
+    // without running past the bottom of the window.
+    fitToSpace = () => {
+        const outer = this.outerRef.current;
+        if (!outer) {
+            return;
+        }
+        const top = outer.getBoundingClientRect().top + window.scrollY;
+        const byWidth = outer.clientWidth / DIAGRAM_WIDTH;
+        const byHeight = (window.innerHeight - top - 16) / DIAGRAM_HEIGHT;
+        const scale = Math.max(0.5, Math.min(byWidth, byHeight));
+        if (Math.abs(scale - this.state.scale) > 0.01) {
+            this.setState({ scale });
+        }
     }
 
     getActiveConfig = () => {
@@ -93,7 +129,7 @@ class DiagramControls extends React.Component {
             <div key={sensor} id={sensor}>
                 <GaugeReading
                     title={sensor}
-                    size={sensor === "load_cell" ? 90 : 70}
+                    size={sensor === "thrust_lc" ? 90 : 70}
                     ref={this.gauge_refs[sensor]}
                 />
             </div>
@@ -111,6 +147,8 @@ class DiagramControls extends React.Component {
                     toggle_cmd={this.sendDriverCommand(driver)}
                     // valves listed in "inverted_drivers" are open with no voltage, closed when powered
                     opposite={(this.config?.inverted_drivers || []).includes(driver)}
+                    // valves listed in "label_below_drivers" show their name and state under the valve
+                    text_bottom={(this.config?.label_below_drivers || []).includes(driver)}
                     ref={this.valve_refs[driver]}
                 />
             </div>
@@ -127,13 +165,17 @@ class DiagramControls extends React.Component {
             diagram = Prometheus_Diagram;
         }
 
+        const { scale } = this.state;
         return (
-            <div style={{position: "relative"}}>
-                <img src={diagram} alt="Diagram" style={{height: 550, width: 1000}}></img>
+            <div ref={this.outerRef} style={{width: "100%", height: DIAGRAM_HEIGHT * scale}}>
+            <div style={{position: "relative", width: DIAGRAM_WIDTH, height: DIAGRAM_HEIGHT,
+                         transform: `scale(${scale})`, transformOrigin: "top left"}}>
+                <img src={diagram} alt="Diagram" style={{height: DIAGRAM_HEIGHT, width: DIAGRAM_WIDTH}}></img>
                 <Box sx={{textAlign: "center"}} id="diagram-box">
                     {this.gauge_keys.map(this.renderGauge)}
                     {this.driver_keys.map(this.renderValve)}
                 </Box>
+            </div>
             </div>
         );
     }

@@ -108,6 +108,8 @@ const PrometheusMainDisplay = (props) => {
                         <AuthBox setAuth={setAuth} ref={auth_box}/>
                         <br />
                         <DataDisplayOptions dataManager={dataManager}/>
+                        <Typography sx={{textAlign: "center", mt: 2, mb: 1}} variant="h6">Telemetry Logs</Typography>
+                        <Telemetry sx={{border: 1}} ref={telemetry} dataManager={dataManager}/>
                     </Stack>
                 </Grid>
                 <Grid item xs={10}>
@@ -118,13 +120,9 @@ const PrometheusMainDisplay = (props) => {
                         <Grid item xs={6} sx={{textAlign: "center"}}>
                             <DataPlot ref={lc_plot} dataManager={dataManager} keys={loadCellKeys}/>
                         </Grid>
-                        <Grid item xs={8} sx={{alignContent: "center", height: 350, mt:5}}>
-                            <DiagramControls authenticated={authStatus} sx={{position: "relative"}} ref={diagram} interface={iface} dataManager={dataManager}/>
-                        </Grid>
-                        <Grid item xs={4} sx={{alignContent: "center", mt: -4}}>
-                            <Typography sx={{textAlign: "center", mb: 1}} variant="h4">Telemetry Logs</Typography>
-                            <Telemetry sx={{border: 1}} ref={telemetry} dataManager={dataManager}/>
-                        </Grid>
+                        <Grid item xs={12} sx={{mt: 2}}>
+                            <DiagramControls authenticated={authStatus} ref={diagram} interface={iface} dataManager={dataManager}/>
+                        </Grid>
                     </Grid>
                 </Grid>
             </Grid>
