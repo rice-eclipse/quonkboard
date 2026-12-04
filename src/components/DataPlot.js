@@ -226,8 +226,8 @@ class DataPlot extends React.Component {
                                 onChange={this.handleEarliestTimeChange}
                                 sx={{mr: 3,
                                     '& .MuiInputBase-root': {
-                                        fontSize: '0.8rem', // Adjust as needed
-                                        height: '30px', // Adjust as needed
+                                        fontSize: '0.8rem',
+                                        height: '30px',
                                     } 
                                 }}
                             />
@@ -252,8 +252,8 @@ class DataPlot extends React.Component {
                                 onChange={this.handleLatestTimeChange}
                                 sx={{ ml: 3,
                                     '& .MuiInputBase-root': {
-                                        fontSize: '0.8rem', // Adjust as needed
-                                        height: '30px', // Adjust as needed
+                                        fontSize: '0.8rem',
+                                        height: '30px',
                                     }
                                  }}
                             />

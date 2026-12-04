@@ -1,10 +1,6 @@
-// import * as fs from 'fs';
 import proxima_config from "../configs/proxima_configs.json";
 import sphinx_config from "../configs/sphinx_configs.json";
 
-/**
- * A class that manages data and provides functionality to manipulate and save the data.
- */
 class DataManager {
     constructor(engineConfig = proxima_config) {
         this.config = engineConfig;
@@ -30,10 +26,6 @@ class DataManager {
         return valves;
     }
 
-    /**
-     * Add data to the dataset.
-     * @param {Object} data - The data to be added to the dataset.
-     */
     addData(data) {
         const sensorData = Object.keys(data).reduce((acc, key) => {
             if (key !== "telemetry") {

@@ -9,9 +9,6 @@ const STALE_MS = 5000;
 // While the link is down or stale, check whether the Pi answers this often.
 const PROBE_INTERVAL_MS = 3000;
 
-/**
- * Interface class
- */
 class Interface {
     constructor(ip_port, engineConfig = proxima_config, setConnection) {
         this.config = engineConfig;

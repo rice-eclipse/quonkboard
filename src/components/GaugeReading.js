@@ -71,14 +71,12 @@ class GaugeReading extends React.Component {
                 left: -40,
                 display: this.state.minMaxDisplay
             }}>
-                {/* <InputLabel htmlFor="valueMin">Min</InputLabel> */}
                 <NumberInput
                     id="value-min"
                     onChange={(event, value) => this.setState({valueMin: value})}
                     value={this.state.valueMin}
                     autoComplete="off"
                 />
-                {/* <InputLabel htmlFor="valueMax">Max</InputLabel> */}
                 <NumberInput
                     id="value-max"
                     onChange={(event, value) => this.setState({valueMax: value})}
