@@ -30,7 +30,7 @@
       "8": "fuel_fill"
     }
   },
-  "inverted_drivers": ["fuel_remote_purge", "ox_remote_purge"],
+  "inverted_drivers": ["ox_ground_vent", "fuel_ground_vent"],
   "label_below_drivers": ["fuel_fill"],
   "max_data_points": 500,
   "pt_disconnected_below": -150
